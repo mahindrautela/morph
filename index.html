@@ -69,10 +69,10 @@
     <section class="section" id="datasets">
       <div class="container">
         <h2>Pretraining datasets</h2>
-        <p>Pretraining objective: next-state prediction.</p>
-        <div class="dataset-grid">
-          <div><ul><li>MHD-3D</li><li>DR-2D</li><li>CFD-1D</li><li>CFD2D-IC</li><li>CFD-3D</li><li>SW-2D</li></ul></div>
-        </div>
+        <p><strong>Pretraining objective:</strong> Next-state prediction.</p>
+        <p><strong>Datasets:</strong> MHD-3D, DR-2D, CFD-1D, CFD2D-IC, CFD-3D, and SW-2D.</p>
+        <p><strong>UPTF-7 format for data:</strong> The Unified Physics Tensor Format represents each mini-batch using seven dimensions for batch, time, fields, components, and three spatial axes. It accommodates 1D–3D data, varying resolutions, and scalar and vector fields while preserving their physical structure.</p>
+        <p><strong>Balanced training:</strong> Each dataset uses its own data loader and batch size. During pretraining, datasets are sampled with probabilities inversely proportional to their number of mini-batches, giving datasets with fewer batches more frequent opportunities to contribute. Data are streamed in chunks and distributed across workers to support efficient training.</p>
       </div>
     </section>
 
