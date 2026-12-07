@@ -31,8 +31,8 @@
       <div class="container">
         <a href="#overview">Overview</a>
         <a href="#architecture">Architecture</a>
-        <a href="#tasks">Capabilities &amp; tasks</a>
-        <a href="#datasets">Data universe</a>
+        <a href="#tasks">Downstream tasks</a>
+        <a href="#datasets">Pretraining datasets</a>
         <a href="#rollouts">Rollouts</a>
         <a href="#citation">Citation</a>
       </div>
@@ -53,11 +53,10 @@
 
     <section class="section muted-section" id="tasks">
       <div class="container">
-        <h2>Capabilities &amp; downstream tasks</h2>
+        <h2>Downstream tasks</h2>
         <p>MORPH supports efficient autoregressive forecasting and adapts to forward and inverse scientific learning tasks.</p>
         <div class="capability-grid">
-          <article><h3>Data efficiency</h3><p>Pretraining lets MORPH outperform standalone models with substantially fewer task-specific trajectories.</p><p class="result-value">&lt;1%</p><p class="caption">FNS-KF data can exceed the standalone reference.</p></article>
-          <article><h3>Autoregressive prediction</h3><p>MORPH produces stable multi-step forecasts from an initial state on representative shallow-water and forced Navier–Stokes systems.</p></article>
+          <article><h3>Autoregressive prediction</h3><p>MORPH predicts dynamics across the fine-tuning datasets DR-1D, CFD-2D, CFD3D-TURB, BE-1D, GSDR-2D, TGC-3D, and FNS-KF-2D. Multi-step rollouts are presented for FNS-KF, NS-SL, NS-PwC, and CE-RM.</p><p class="task-type">Forward modeling</p></article>
           <article><h3>Terminal key-frame prediction</h3><p>Predict a system’s terminal state directly from its initial conditions.</p><p class="task-type">Forward modeling</p></article>
           <article><h3>Composite material property estimation</h3><p>Infer material properties from observed physical responses.</p><p class="task-type">Inverse modeling</p></article>
           <article><h3>Aerospace structural damage detection</h3><p>Identify damage in aerospace structures from their measured behavior.</p><p class="task-type">Inverse modeling</p></article>
@@ -69,10 +68,10 @@
 
     <section class="section" id="datasets">
       <div class="container">
-        <h2>Data universe</h2>
+        <h2>Pretraining datasets</h2>
+        <p>Pretraining objective: next-state prediction.</p>
         <div class="dataset-grid">
-          <div><h3>Pretraining · 6 datasets</h3><ul><li>MHD-3D</li><li>DR-2D</li><li>CFD-1D</li><li>CFD2D-IC</li><li>CFD-3D</li><li>SW-2D</li></ul></div>
-          <div><h3>Fine-tuning · 7 datasets</h3><ul><li>DR-1D</li><li>CFD-2D</li><li>CFD3D-TURB</li><li>BE-1D</li><li>GSDR-2D</li><li>TGC-3D</li><li>FNS-KF-2D</li></ul></div>
+          <div><ul><li>MHD-3D</li><li>DR-2D</li><li>CFD-1D</li><li>CFD2D-IC</li><li>CFD-3D</li><li>SW-2D</li></ul></div>
         </div>
       </div>
     </section>
@@ -80,7 +79,6 @@
     <section class="section muted-section" id="rollouts">
       <div class="container">
         <h2>Autoregressive rollouts</h2>
-        <p class="rollout-intro">Ground-truth dynamics and MORPH-FM-S* predictions across a 20-step autoregressive rollout.</p>
         <dl class="rollout-details" aria-label="Fine-tuning setup">
           <div>
             <dt>Fine-tuning trajectories</dt>
