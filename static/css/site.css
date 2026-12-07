@@ -38,6 +38,7 @@ p { margin: 0 0 1rem; }
 .section { padding: 4rem 0; }
 .muted-section { background: var(--soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .lead { max-width: 850px; font-size: 1.12rem; }
+.summary-video { display: block; width: min(100%, 850px); height: auto; margin: 1.75rem auto 0; background: #000; }
 .architecture-figure { max-width: 720px; margin: 1.75rem auto 0; }
 .architecture-figure img { display: block; width: 100%; height: auto; }
 .capability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
