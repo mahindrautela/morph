@@ -6,7 +6,7 @@
   <meta name="description" content="Sim+Real studies joint simulation–experiment training for balanced prediction in physical systems using MORPH.">
   <meta name="theme-color" content="#ffffff">
   <title>Sim+Real: Joint Simulation–Experiment Training Improves Balanced Prediction in Physical Systems</title>
-  <link rel="stylesheet" href="../static/css/site.css">
+  <link rel="stylesheet" href="../static/css/site.css?v=20261207">
 </head>
 <body>
   <main>
@@ -27,15 +27,14 @@
 
     <nav class="page-nav" aria-label="Page sections">
       <div class="container">
-        <a href="../">MORPH</a>
-        <a href="../simpreal/" aria-current="page">Sim+Real</a>
-        <a href="../pfm4ctrl/">PFM4Ctrl</a>
         <a href="#summary">Summary</a>
         <a href="#overview">Overview</a>
         <a href="#method">Method</a>
         <a href="#datasets">Datasets</a>
         <a href="#results">Results</a>
         <a href="#citation">Citation</a>
+        <a href="../">MORPH</a>
+        <a href="../pfm4ctrl/">PFM4Ctrl</a>
       </div>
     </nav>
 
@@ -74,13 +73,30 @@
             <p>Optimize simulation and experimental objectives together to balance experimental adaptation with simulation retention.</p>
           </article>
         </div>
+        <figure class="paper-figure">
+          <img src="../static/media/applications/simreal-training.png" alt="Diagram comparing simulation-only, experiment-only, sequential simulation-to-experiment, and joint training across optimizer updates.">
+          <figcaption>Joint and sequential training see the same number of simulation and experimental mini-batches. Joint combines both sources in each update and uses half as many optimizer steps; U is 10,000 updates.</figcaption>
+        </figure>
+        <p>When simulation and experimental gradients conflict, an experiment-only update can increase simulation error. Joint training keeps a simulation gradient in every update while adapting to experiments.</p>
       </div>
     </section>
 
     <section class="container section" id="datasets">
       <h2>Datasets and prediction</h2>
       <p>The study uses four RealPDEBench fluid systems: Cylinder, Controlled Cylinder, fluid–structure interaction (FSI), and Foil. Simulations provide velocity and pressure, while experiments measure velocity; some simulation and experimental grids also differ. MORPH’s field-wise representation handles the available fields without discarding simulated pressure or padding missing experimental fields.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">Dataset</th><th scope="col">Simulation grid</th><th scope="col">Experimental grid</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cylinder</th><td>64 × 128</td><td>128 × 256</td></tr>
+            <tr><th scope="row">Controlled Cylinder</th><td>64 × 128</td><td>128 × 256</td></tr>
+            <tr><th scope="row">FSI</th><td>128 × 128</td><td>128 × 128</td></tr>
+            <tr><th scope="row">Foil</th><td>128 × 256</td><td>128 × 256</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p>MORPH-Ti (17.5M parameters) and MORPH-S (48.2M parameters) are trained from scratch as next-state predictors. At test time, each predicted frame is fed back to generate an autoregressive rollout. All models are evaluated on held-out simulation and experimental data using the shared velocity fields.</p>
+      <p>Input and target windows contain 20 frames, or 10 frames for Controlled Cylinder.</p>
     </section>
 
     <section class="muted-section section" id="results">
@@ -105,8 +121,16 @@
           </article>
         </div>
         <figure class="paper-figure">
+          <img src="../static/media/applications/simreal-balanced.png" alt="Bar chart comparing balanced RMSE for the four training protocols across four fluid datasets and two MORPH model sizes.">
+          <figcaption>Balanced RMSE across all four fluid systems and both model sizes; lower is better. Joint training reduces balanced RMSE by 49% on average relative to the best non-joint protocol in each setting.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="../static/media/applications/simreal-pressure.png" alt="Bar chart comparing simulation pressure RMSE after sequential and joint training across four fluid datasets and two MORPH model sizes.">
+          <figcaption>Joint training preserves pressure prediction, a simulation-only field absent from the experimental measurements. Percentages show the reduction in pressure RMSE relative to sequential fine-tuning.</figcaption>
+        </figure>
+        <figure class="paper-figure">
           <img src="../static/media/applications/simpreal-cylinder.png" alt="Cylinder results for simulation-only, experiment-only, sequential, and joint training across simulation–experiment evaluation weights, model capacities, and error metrics.">
-          <figcaption>Cylinder test errors across simulation–experiment evaluation weights. A weight of 0 evaluates experiments only, 1 evaluates simulations only, and 0.5 gives equal weight to both domains.</figcaption>
+          <figcaption>Cylinder test errors across simulation–experiment evaluation weights. A weight of 0 evaluates experiments only, 1 evaluates simulations only, and 0.5 gives equal weight to both domains. Across all four datasets, Joint remains best in all 24 comparisons for every sampled weight from 0.2 to 0.8.</figcaption>
         </figure>
         <p>Sequential fine-tuning gives the lowest experimental RMSE in six of the eight settings. The joint-training advantage is therefore a result about balanced performance across domains, rather than a claim that it wins on every individual domain.</p>
       </div>
