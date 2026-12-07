@@ -27,6 +27,7 @@ a:hover { text-decoration: underline; }
 .venue { margin: 0 0 0.4rem; color: var(--muted); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.08em; }
 h1, h2, h3 { color: var(--heading); line-height: 1.25; }
 h1 { max-width: 900px; margin: 0 auto 1.1rem; font-size: clamp(2rem, 3.5vw, 3.1rem); font-weight: 500; }
+.title-highlight { color: var(--link); font-weight: 700; }
 h2 { margin: 0 0 1rem; font-size: 1.9rem; font-weight: 500; }
 h3 { margin: 0 0 0.55rem; font-size: 1.1rem; font-weight: 600; }
 p { margin: 0 0 1rem; }
