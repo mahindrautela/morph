@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PFM4Ctrl repurposes a pretrained MORPH model for closed-loop fluid-flow control.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Physics Foundation Models for Efficient Control of Fluid Flows</title>
+  <link rel="stylesheet" href="../static/css/site.css">
+</head>
+<body>
+  <main>
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="venue">ML4PS 2026 · 9th Workshop on Machine Learning and the Physical Sciences</p>
+        <h1><span class="title-highlight">PFM4Ctrl</span>: Physics Foundation Models for Efficient Control of Fluid Flows</h1>
+        <p class="authors">Mahindra Rautela<sup>1</sup> · Shaifalee Saxena<sup>1,2</sup> · Alexander Scheinker<sup>1</sup></p>
+        <p class="affiliation"><sup>1</sup> Los Alamos National Laboratory · <sup>2</sup> University of New Mexico</p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2610.15173" target="_blank" rel="noreferrer">Paper</a>
+          <a href="#citation">BibTeX</a>
+          <a href="../">MORPH</a>
+        </p>
+      </div>
+    </section>
+
+    <nav class="page-nav" aria-label="Page sections">
+      <div class="container">
+        <a href="../">MORPH</a>
+        <a href="../simpreal/">Sim+Real</a>
+        <a href="../pfm4ctrl/" aria-current="page">PFM4Ctrl</a>
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </nav>
+
+    <section class="container section" id="overview">
+      <h2>Overview</h2>
+      <p class="lead">Can a physics foundation model trained to predict PDE dynamics control a physical system? PFM4Ctrl repurposes pretrained MORPH-Ti representations for closed-loop fluid-flow control. Lightweight actor and critic heads learn a control policy while the foundation-model backbone remains frozen.</p>
+    </section>
+
+    <section class="muted-section section" id="method">
+      <div class="container">
+        <h2>From prediction to control</h2>
+        <p>We replace MORPH’s next-state decoder with a Gaussian actor and a value critic. Spatial features from the final time step are pooled and combined with the observation’s mean and standard deviation. Proximal policy optimization (PPO) trains the control heads through interaction with the flow environment; the pretrained MORPH-Ti backbone remains fixed.</p>
+        <figure class="paper-figure">
+          <img src="../static/media/applications/pfm4ctrl-framework.png" alt="Closed-loop flow control framework connecting the Kolmogorov environment, PPO, frozen foundation-model backbone, and actor and critic heads.">
+          <figcaption>The frozen MORPH representation feeds actor and critic heads that are trained through closed-loop interaction with the Kolmogorov-flow environment.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container section" id="experiments">
+      <h2>Flow-control experiments</h2>
+      <p>We evaluate the controller on HydroGym’s two-dimensional Kolmogorov flow at 64 × 64 and 128 × 128 spatial resolutions and Reynolds numbers 100 and 200. The policy observes the full vorticity field and controls four forcing amplitudes. A full-field MLP baseline uses the same observations, action space, reward, PPO protocol, and interaction budget.</p>
+      <p>The backbone uses the general pretrained MORPH-Ti checkpoint without Kolmogorov-specific predictive fine-tuning. The comparison tests the usefulness of its frozen representation; the baseline and MORPH encoders also differ architecturally.</p>
+    </section>
+
+    <section class="muted-section section" id="results">
+      <div class="container">
+        <h2>Results</h2>
+        <p>The frozen MORPH controller achieves higher reward and smaller executed actions than the reported matched MLP baselines. Similar turbulent kinetic energy levels suggest that the reward improvement is primarily associated with lower control effort.</p>
+        <div class="capability-grid">
+          <article>
+            <h3>Control performance</h3>
+            <p>Reward increases while the mean magnitude of the four executed actions decreases during PPO training.</p>
+          </article>
+          <article>
+            <h3>Trainable parameters</h3>
+            <p class="result-value">0.134M</p>
+            <p>The control heads train 16.6× and 63.4× fewer parameters than the MLP baseline at 64 × 64 and 128 × 128, respectively.</p>
+          </article>
+          <article>
+            <h3>Closed-loop rollouts</h3>
+            <p>The trained controller is deployed over 200 simulation-time units across two resolutions and flow regimes.</p>
+          </article>
+        </div>
+        <figure class="paper-figure">
+          <img src="../static/media/applications/pfm4ctrl-training.png" alt="PPO reward and mean executed action magnitude for MORPH-Ti and MLP controllers across Reynolds numbers and spatial resolutions.">
+          <figcaption>PPO training reward and mean executed action magnitude. At Reynolds number 200, the paper reports a matched baseline at 64 × 64.</figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <img src="../static/media/applications/pfm4ctrl-rollouts.png" alt="Vorticity snapshots from frozen MORPH-Ti closed-loop rollouts at 64 by 64 and Reynolds number 100, and 128 by 128 and Reynolds number 200.">
+          <figcaption>Closed-loop vorticity snapshots at simulation times 0, 50, 100, 150, and 200.</figcaption>
+        </figure>
+        <p>Fewer trainable parameters did not translate to shorter wall-clock time in the reported setup: the frozen MORPH controller took longer per PPO update than the baseline, including overhead from coupling the PyTorch controller to the JAX solver.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="citation">
+      <h2>Citation</h2>
+      <pre><code>@inproceedings{rautela2026pfm4ctrl,
+  title     = {Physics Foundation Models for Efficient Control of Fluid Flows},
+  author    = {Rautela, Mahindra and Saxena, Shaifalee and Scheinker, Alexander},
+  booktitle = {Workshop on Machine Learning and the Physical Sciences},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2610.15173}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="container footer">PFM4Ctrl · Los Alamos National Laboratory</footer>
+</body>
+</html>

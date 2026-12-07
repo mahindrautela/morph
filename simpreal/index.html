@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sim+Real studies joint simulation–experiment training for balanced prediction in physical systems using MORPH.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Sim+Real: Joint Simulation–Experiment Training Improves Balanced Prediction in Physical Systems</title>
+  <link rel="stylesheet" href="../static/css/site.css">
+</head>
+<body>
+  <main>
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="venue">NeurIPS 2026 · Workshop on Foundation Models for Temporal Systems</p>
+        <h1><span class="title-highlight">Sim+Real</span>: Joint Simulation–Experiment Training Improves Balanced Prediction in Physical Systems</h1>
+        <p class="authors">Mahindra Rautela · Alexander Scheinker · Ayan Biswas · Diane Oyen · Nathan Debardeleben · Earl Lawrence</p>
+        <p class="affiliation">Los Alamos National Laboratory</p>
+        <p class="links">
+          <a href="https://arxiv.org/abs/2610.01974" target="_blank" rel="noreferrer">Paper</a>
+          <a href="#citation">BibTeX</a>
+          <a href="../">MORPH</a>
+        </p>
+      </div>
+    </section>
+
+    <nav class="page-nav" aria-label="Page sections">
+      <div class="container">
+        <a href="../">MORPH</a>
+        <a href="../simpreal/" aria-current="page">Sim+Real</a>
+        <a href="../pfm4ctrl/">PFM4Ctrl</a>
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#datasets">Datasets</a>
+        <a href="#results">Results</a>
+        <a href="#citation">Citation</a>
+      </div>
+    </nav>
+
+    <section class="container section" id="overview">
+      <h2>Overview</h2>
+      <p class="lead">Sim+Real studies how to train one model that remains useful on both simulations and experiments. Sequential simulation-to-experiment fine-tuning can improve experimental prediction while forgetting simulation capabilities. Joint training keeps both sources active and improves balanced performance across the two domains.</p>
+    </section>
+
+    <section class="muted-section section" id="method">
+      <div class="container">
+        <h2>Training strategies</h2>
+        <p>We compare four protocols using the same MORPH architecture and matched initialization within each dataset and model capacity. Joint training combines one simulation mini-batch and one experimental mini-batch with equal weight in every optimizer update.</p>
+        <div class="capability-grid protocol-grid">
+          <article>
+            <h3>Simulation only</h3>
+            <p>Train on numerical simulations and evaluate on both simulation and experimental test data.</p>
+          </article>
+          <article>
+            <h3>Experiment only</h3>
+            <p>Train on experimental measurements and evaluate the same model on both domains.</p>
+          </article>
+          <article>
+            <h3>Simulation → experiment</h3>
+            <p>Train on simulation first, then fine-tune on experimental data without further simulation supervision.</p>
+          </article>
+          <article>
+            <h3>Joint training</h3>
+            <p>Optimize simulation and experimental objectives together to balance experimental adaptation with simulation retention.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="datasets">
+      <h2>Datasets and prediction</h2>
+      <p>The study uses four RealPDEBench fluid systems: Cylinder, Controlled Cylinder, fluid–structure interaction (FSI), and Foil. Simulations provide velocity and pressure, while experiments measure velocity; some simulation and experimental grids also differ. MORPH’s field-wise representation handles the available fields without discarding simulated pressure or padding missing experimental fields.</p>
+      <p>MORPH-Ti (17.5M parameters) and MORPH-S (48.2M parameters) are trained from scratch as next-state predictors. At test time, each predicted frame is fed back to generate an autoregressive rollout. All models are evaluated on held-out simulation and experimental data using the shared velocity fields.</p>
+    </section>
+
+    <section class="muted-section section" id="results">
+      <div class="container">
+        <h2>Results</h2>
+        <p>Joint training achieves the lowest equal-domain balanced RMSE, relative L2, and Fourier RMSE in all eight dataset–capacity settings. It also retains simulation capabilities more effectively than sequential fine-tuning.</p>
+        <div class="capability-grid">
+          <article>
+            <h3>Balanced prediction</h3>
+            <p class="result-value">24 / 24</p>
+            <p>Joint training has the lowest error across eight settings and three balanced metrics.</p>
+          </article>
+          <article>
+            <h3>Simulation retention</h3>
+            <p class="result-value">60.0–87.2%</p>
+            <p>Reduction in simulation RMSE compared with sequential simulation-to-experiment fine-tuning.</p>
+          </article>
+          <article>
+            <h3>Pressure retention</h3>
+            <p class="result-value">52.4–86.6%</p>
+            <p>Reduction in simulation pressure RMSE compared with sequential fine-tuning, even though pressure is absent from experiments.</p>
+          </article>
+        </div>
+        <figure class="paper-figure">
+          <img src="../static/media/applications/simpreal-cylinder.png" alt="Cylinder results for simulation-only, experiment-only, sequential, and joint training across simulation–experiment evaluation weights, model capacities, and error metrics.">
+          <figcaption>Cylinder test errors across simulation–experiment evaluation weights. A weight of 0 evaluates experiments only, 1 evaluates simulations only, and 0.5 gives equal weight to both domains.</figcaption>
+        </figure>
+        <p>Sequential fine-tuning gives the lowest experimental RMSE in six of the eight settings. The joint-training advantage is therefore a result about balanced performance across domains, rather than a claim that it wins on every individual domain.</p>
+      </div>
+    </section>
+
+    <section class="container section" id="citation">
+      <h2>Citation</h2>
+      <pre><code>@inproceedings{rautela2026simreal,
+  title     = {Sim+Real: Joint Simulation--Experiment Training Improves Balanced Prediction in Physical Systems},
+  author    = {Rautela, Mahindra and Scheinker, Alexander and Biswas, Ayan and Oyen, Diane and Debardeleben, Nathan and Lawrence, Earl},
+  booktitle = {NeurIPS Workshop on Foundation Models for Temporal Systems},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2610.01974}
+}</code></pre>
+    </section>
+  </main>
+  <footer class="container footer">Sim+Real · Los Alamos National Laboratory</footer>
+</body>
+</html>
